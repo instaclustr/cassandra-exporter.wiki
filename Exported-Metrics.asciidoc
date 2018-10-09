@@ -1,0 +1,2115 @@
+== Contents
+.Metric Families
+|===
+|Metric Family |Type |Help
+
+| <<_cassandra_buffer_pool_misses_total,cassandra_buffer_pool_misses_total>>
+| counter
+| Total number of requests to the BufferPool requiring allocation of a new ByteBuffer.
+
+| <<_cassandra_buffer_pool_size_bytes,cassandra_buffer_pool_size_bytes>>
+| gauge
+| Current size in bytes of the global BufferPool.
+
+| <<_cassandra_cache_capacity_bytes,cassandra_cache_capacity_bytes>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_cache_entries,cassandra_cache_entries>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_cache_estimated_size_bytes,cassandra_cache_estimated_size_bytes>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_cache_hits_total,cassandra_cache_hits_total>>
+| counter
+| _No help specified._
+
+| <<_cassandra_cache_miss_latency_seconds,cassandra_cache_miss_latency_seconds>>
+| summary
+| _No help specified._
+
+| <<_cassandra_cache_requests_total,cassandra_cache_requests_total>>
+| counter
+| _No help specified._
+
+| <<_cassandra_client_authentication_failures_total,cassandra_client_authentication_failures_total>>
+| counter
+| Total number of failed client authentication requests.
+
+| <<_cassandra_client_authentication_successes_total,cassandra_client_authentication_successes_total>>
+| counter
+| Total number of successful client authentication requests.
+
+| <<_cassandra_client_native_connections,cassandra_client_native_connections>>
+| gauge
+| Current number of CQL connections.
+
+| <<_cassandra_client_request_failures_total,cassandra_client_request_failures_total>>
+| counter
+| Total number of failed requests.
+
+| <<_cassandra_client_request_latency_seconds,cassandra_client_request_latency_seconds>>
+| summary
+| Request latency.
+
+| <<_cassandra_client_request_timeouts_total,cassandra_client_request_timeouts_total>>
+| counter
+| Total number of timeouts encountered (since server start).
+
+| <<_cassandra_client_request_unavailable_exceptions_total,cassandra_client_request_unavailable_exceptions_total>>
+| counter
+| Total number of UnavailableExceptions thrown.
+
+| <<_cassandra_commit_log_commit_latency_seconds,cassandra_commit_log_commit_latency_seconds>>
+| summary
+| _No help specified._
+
+| <<_cassandra_commit_log_completed_tasks_total,cassandra_commit_log_completed_tasks_total>>
+| counter
+| Total number of commit log messages written (since server start).
+
+| <<_cassandra_commit_log_pending_tasks,cassandra_commit_log_pending_tasks>>
+| gauge
+| Number of commit log messages written not yet fsync’d.
+
+| <<_cassandra_commit_log_segment_allocation_latency_seconds,cassandra_commit_log_segment_allocation_latency_seconds>>
+| summary
+| _No help specified._
+
+| <<_cassandra_commit_log_size_bytes,cassandra_commit_log_size_bytes>>
+| gauge
+| Current size used by all commit log segments.
+
+| <<_cassandra_compaction_bytes_compacted_total,cassandra_compaction_bytes_compacted_total>>
+| counter
+| Total number of bytes compacted (since server start).
+
+| <<_cassandra_compaction_completed_tasks_total,cassandra_compaction_completed_tasks_total>>
+| counter
+| Total number of completed compaction tasks (since server start).
+
+| <<_cassandra_compaction_completed_total,cassandra_compaction_completed_total>>
+| counter
+| Total number of compactions (since server start).
+
+| <<_cassandra_cql_prepared_statements,cassandra_cql_prepared_statements>>
+| gauge
+| The current number of CQL and Thrift prepared statements in the statement cache.
+
+| <<_cassandra_cql_prepared_statements_evicted_total,cassandra_cql_prepared_statements_evicted_total>>
+| counter
+| Total number of CQL and Thrift prepared statements evicted from the statement cache.
+
+| <<_cassandra_cql_statements_executed_total,cassandra_cql_statements_executed_total>>
+| counter
+| Total number of CQL statements executed.
+
+| <<_cassandra_dropped_messages_cross_node_latency_seconds,cassandra_dropped_messages_cross_node_latency_seconds>>
+| summary
+| _No help specified._
+
+| <<_cassandra_dropped_messages_internal_latency_seconds,cassandra_dropped_messages_internal_latency_seconds>>
+| summary
+| _No help specified._
+
+| <<_cassandra_dropped_messages_total,cassandra_dropped_messages_total>>
+| counter
+| _No help specified._
+
+| <<_cassandra_endpoint_active,cassandra_endpoint_active>>
+| gauge
+| Endpoint activeness (0 = down, 1 = up).
+
+| <<_cassandra_endpoint_downtime_total_seconds,cassandra_endpoint_downtime_total_seconds>>
+| counter
+| Endpoint downtime (since server start).
+
+| <<_cassandra_endpoint_generation,cassandra_endpoint_generation>>
+| gauge
+| Current endpoint generation number.
+
+| <<_cassandra_endpoint_phi,cassandra_endpoint_phi>>
+| gauge
+| :evel of suspicion that an endpoint might be down.
+
+| <<_cassandra_jvm_gc_collection_count,cassandra_jvm_gc_collection_count>>
+| counter
+| Total number of collections that have occurred (since JVM start).
+
+| <<_cassandra_jvm_gc_estimated_collection_duration_seconds_total,cassandra_jvm_gc_estimated_collection_duration_seconds_total>>
+| counter
+| Estimated cumulative collection elapsed time (since JVM start).
+
+| <<_cassandra_jvm_gc_last_collection_duration_seconds,cassandra_jvm_gc_last_collection_duration_seconds>>
+| gauge
+| Last collection duration.
+
+| <<_cassandra_jvm_memory_pool_committed_bytes,cassandra_jvm_memory_pool_committed_bytes>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_jvm_memory_pool_initial_bytes,cassandra_jvm_memory_pool_initial_bytes>>
+| gauge
+| Initial size of the memory pool.
+
+| <<_cassandra_jvm_memory_pool_maximum_bytes,cassandra_jvm_memory_pool_maximum_bytes>>
+| gauge
+| Maximum size of the memory pool.
+
+| <<_cassandra_jvm_memory_pool_used_bytes,cassandra_jvm_memory_pool_used_bytes>>
+| gauge
+| Current memory pool usage.
+
+| <<_cassandra_jvm_nio_buffer_pool_estimated_buffers,cassandra_jvm_nio_buffer_pool_estimated_buffers>>
+| gauge
+| Estimated current number of buffers in the pool.
+
+| <<_cassandra_jvm_nio_buffer_pool_estimated_capacity_bytes_total,cassandra_jvm_nio_buffer_pool_estimated_capacity_bytes_total>>
+| gauge
+| Estimated total capacity of the buffers in the pool.
+
+| <<_cassandra_jvm_nio_buffer_pool_estimated_used_bytes,cassandra_jvm_nio_buffer_pool_estimated_used_bytes>>
+| gauge
+| Estimated memory usage by the JVM for the pool.
+
+| <<_cassandra_jvm_thread_count,cassandra_jvm_thread_count>>
+| gauge
+| Current number of live threads.
+
+| <<_cassandra_jvm_threads_started_total,cassandra_jvm_threads_started_total>>
+| gauge
+| Cumulative number of started threads (since JVM start).
+
+| <<_cassandra_keyspace_effective_ownership_ratio,cassandra_keyspace_effective_ownership_ratio>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_memtable_pool_allocation_latency_seconds,cassandra_memtable_pool_allocation_latency_seconds>>
+| summary
+| _No help specified._
+
+| <<_cassandra_os_1m_load_average,cassandra_os_1m_load_average>>
+| gauge
+| 1 minute system load average (as seen by the Cassandra JVM process).
+
+| <<_cassandra_os_free_memory_bytes,cassandra_os_free_memory_bytes>>
+| gauge
+| Amount of free physical memory available (as seen by the Cassandra JVM process).
+
+| <<_cassandra_os_free_swap_bytes,cassandra_os_free_swap_bytes>>
+| gauge
+| Amount of free swap space available (as seen by the Cassandra JVM process).
+
+| <<_cassandra_os_memory_bytes_total,cassandra_os_memory_bytes_total>>
+| gauge
+| Total physical memory available (as seen by the Cassandra JVM process).
+
+| <<_cassandra_os_recent_cpu_load_ratio,cassandra_os_recent_cpu_load_ratio>>
+| gauge
+| "Recent" (as defined by the JVM) CPU usage for the system (as seen by the Cassandra JVM process).
+
+| <<_cassandra_os_swap_bytes_total,cassandra_os_swap_bytes_total>>
+| gauge
+| Total swap space available (as seen by the Cassandra JVM process).
+
+| <<_cassandra_process_cpu_seconds_total,cassandra_process_cpu_seconds_total>>
+| gauge
+| Cumulative CPU time used by the Cassandra JVM process.
+
+| <<_cassandra_process_maximum_file_descriptors,cassandra_process_maximum_file_descriptors>>
+| gauge
+| Maximum number of file descriptors that can be opened by the Cassandra JVM process.
+
+| <<_cassandra_process_open_file_descriptors,cassandra_process_open_file_descriptors>>
+| gauge
+| Current number of open file descriptors in the Cassandra JVM process.
+
+| <<_cassandra_process_recent_cpu_load_ratio,cassandra_process_recent_cpu_load_ratio>>
+| gauge
+| "Recent" (as defined by the JVM) CPU usage for the Cassandra JVM process.
+
+| <<_cassandra_process_vm_committed_bytes,cassandra_process_vm_committed_bytes>>
+| gauge
+| Amount of virtual memory that is guaranteed to be available to the Cassandra JVM process.
+
+| <<_cassandra_storage_exceptions_total,cassandra_storage_exceptions_total>>
+| counter
+| _No help specified._
+
+| <<_cassandra_storage_filesystem_bytes_total,cassandra_storage_filesystem_bytes_total>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_storage_filesystem_unallocated_bytes,cassandra_storage_filesystem_unallocated_bytes>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_storage_filesystem_usable_bytes,cassandra_storage_filesystem_usable_bytes>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_storage_hints_in_progress,cassandra_storage_hints_in_progress>>
+| counter
+| _No help specified._
+
+| <<_cassandra_storage_hints_total,cassandra_storage_hints_total>>
+| counter
+| _No help specified._
+
+| <<_cassandra_storage_load_bytes,cassandra_storage_load_bytes>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_table_bloom_filter_disk_space_used_bytes,cassandra_table_bloom_filter_disk_space_used_bytes>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_table_bloom_filter_false_positives_total,cassandra_table_bloom_filter_false_positives_total>>
+| counter
+| _No help specified._
+
+| <<_cassandra_table_bloom_filter_false_ratio,cassandra_table_bloom_filter_false_ratio>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_table_column_update_time_delta_seconds,cassandra_table_column_update_time_delta_seconds>>
+| summary
+| _No help specified._
+
+| <<_cassandra_table_compaction_bytes_written_total,cassandra_table_compaction_bytes_written_total>>
+| counter
+| _No help specified._
+
+| <<_cassandra_table_compression_metadata_offheap_bytes,cassandra_table_compression_metadata_offheap_bytes>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_table_compression_ratio,cassandra_table_compression_ratio>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_table_coordinator_latency_seconds,cassandra_table_coordinator_latency_seconds>>
+| summary
+| _No help specified._
+
+| <<_cassandra_table_disk_space_bytes,cassandra_table_disk_space_bytes>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_table_dropped_mutations_total,cassandra_table_dropped_mutations_total>>
+| counter
+| _No help specified._
+
+| <<_cassandra_table_estimated_columns,cassandra_table_estimated_columns>>
+| summary
+| _No help specified._
+
+| <<_cassandra_table_estimated_partition_size_bytes,cassandra_table_estimated_partition_size_bytes>>
+| summary
+| _No help specified._
+
+| <<_cassandra_table_estimated_partitions,cassandra_table_estimated_partitions>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_table_estimated_pending_compactions,cassandra_table_estimated_pending_compactions>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_table_flushed_bytes_total,cassandra_table_flushed_bytes_total>>
+| counter
+| _No help specified._
+
+| <<_cassandra_table_free_memtable_latency_seconds,cassandra_table_free_memtable_latency_seconds>>
+| summary
+| _No help specified._
+
+| <<_cassandra_table_key_cache_hit_ratio,cassandra_table_key_cache_hit_ratio>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_table_live_disk_space_bytes,cassandra_table_live_disk_space_bytes>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_table_live_rows_scanned,cassandra_table_live_rows_scanned>>
+| summary
+| _No help specified._
+
+| <<_cassandra_table_live_sstables,cassandra_table_live_sstables>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_table_memory_used_bytes,cassandra_table_memory_used_bytes>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_table_memtable_columns,cassandra_table_memtable_columns>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_table_memtable_live_bytes,cassandra_table_memtable_live_bytes>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_table_memtable_switches,cassandra_table_memtable_switches>>
+| counter
+| _No help specified._
+
+| <<_cassandra_table_operation_latency_seconds,cassandra_table_operation_latency_seconds>>
+| summary
+| _No help specified._
+
+| <<_cassandra_table_partition_size_maximum_bytes,cassandra_table_partition_size_maximum_bytes>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_table_partition_size_mean_bytes,cassandra_table_partition_size_mean_bytes>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_table_partition_size_minimum_bytes,cassandra_table_partition_size_minimum_bytes>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_table_pending_flushes,cassandra_table_pending_flushes>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_table_repaired_ratio,cassandra_table_repaired_ratio>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_table_row_cache_hits,cassandra_table_row_cache_hits>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_table_row_cache_misses,cassandra_table_row_cache_misses>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_table_snapshots_size_total_bytes,cassandra_table_snapshots_size_total_bytes>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_table_speculative_retries_total,cassandra_table_speculative_retries_total>>
+| counter
+| _No help specified._
+
+| <<_cassandra_table_sstables_per_read,cassandra_table_sstables_per_read>>
+| summary
+| _No help specified._
+
+| <<_cassandra_table_tombstones_scanned,cassandra_table_tombstones_scanned>>
+| summary
+| _No help specified._
+
+| <<_cassandra_table_view_lock_acquisition_seconds,cassandra_table_view_lock_acquisition_seconds>>
+| summary
+| _No help specified._
+
+| <<_cassandra_table_view_read_seconds,cassandra_table_view_read_seconds>>
+| summary
+| _No help specified._
+
+| <<_cassandra_thread_pool_active_tasks,cassandra_thread_pool_active_tasks>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_thread_pool_blocked_tasks,cassandra_thread_pool_blocked_tasks>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_thread_pool_blocked_tasks_total,cassandra_thread_pool_blocked_tasks_total>>
+| counter
+| _No help specified._
+
+| <<_cassandra_thread_pool_completed_tasks_total,cassandra_thread_pool_completed_tasks_total>>
+| counter
+| _No help specified._
+
+| <<_cassandra_thread_pool_maximum_tasks,cassandra_thread_pool_maximum_tasks>>
+| gauge
+| _No help specified._
+
+| <<_cassandra_token_ownership_ratio,cassandra_token_ownership_ratio>>
+| gauge
+| _No help specified._
+
+|===
+== Metric Families
+=== cassandra_buffer_pool_misses_total
+Total number of requests to the BufferPool requiring allocation of a new ByteBuffer.
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_buffer_pool_size_bytes
+Current size in bytes of the global BufferPool.
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_cache_capacity_bytes
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `cache`
+| The cache name.
+| `key`, `row`, `chunk`, `counter`
+
+|===
+
+=== cassandra_cache_entries
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `cache`
+| The cache name.
+| `key`, `row`, `chunk`, `counter`
+
+|===
+
+=== cassandra_cache_estimated_size_bytes
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `cache`
+| The cache name.
+| `key`, `row`, `chunk`, `counter`
+
+|===
+
+=== cassandra_cache_hits_total
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `cache`
+| The cache name.
+| `key`, `row`, `counter`
+
+|===
+
+=== cassandra_cache_miss_latency_seconds
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `cache`
+| The cache name.
+| `chunk`
+
+|===
+
+=== cassandra_cache_requests_total
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `cache`
+| The cache name.
+| `key`, `row`, `chunk`, `counter`
+
+|===
+
+=== cassandra_client_authentication_failures_total
+Total number of failed client authentication requests.
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_client_authentication_successes_total
+Total number of successful client authentication requests.
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_client_native_connections
+Current number of CQL connections.
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_client_request_failures_total
+Total number of failed requests.
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `operation`
+| None
+| `read`, `write`
+| `consistency`
+| None
+| `LOCAL_ONE`, `ANY`, `ONE`, `LOCAL_SERIAL`, `SERIAL`, `ALL`, `QUORUM`, `THREE`, `LOCAL_QUORUM`, `TWO`, `EACH_QUORUM`
+
+|===
+
+=== cassandra_client_request_latency_seconds
+Request latency.
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `operation`
+| None
+| `read`, `write`
+| `consistency`
+| None
+| `LOCAL_ONE`, `ANY`, `ONE`, `LOCAL_SERIAL`, `SERIAL`, `ALL`, `QUORUM`, `THREE`, `LOCAL_QUORUM`, `TWO`, `EACH_QUORUM`
+
+|===
+
+=== cassandra_client_request_timeouts_total
+Total number of timeouts encountered (since server start).
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `operation`
+| None
+| `read`, `write`
+| `consistency`
+| None
+| `LOCAL_ONE`, `ANY`, `ONE`, `LOCAL_SERIAL`, `SERIAL`, `ALL`, `QUORUM`, `THREE`, `LOCAL_QUORUM`, `TWO`, `EACH_QUORUM`
+
+|===
+
+=== cassandra_client_request_unavailable_exceptions_total
+Total number of UnavailableExceptions thrown.
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `operation`
+| None
+| `read`, `write`
+| `consistency`
+| None
+| `LOCAL_ONE`, `ANY`, `ONE`, `LOCAL_SERIAL`, `SERIAL`, `ALL`, `QUORUM`, `THREE`, `LOCAL_QUORUM`, `TWO`, `EACH_QUORUM`
+
+|===
+
+=== cassandra_commit_log_commit_latency_seconds
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_commit_log_completed_tasks_total
+Total number of commit log messages written (since server start).
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_commit_log_pending_tasks
+Number of commit log messages written not yet fsync’d.
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_commit_log_segment_allocation_latency_seconds
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_commit_log_size_bytes
+Current size used by all commit log segments.
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_compaction_bytes_compacted_total
+Total number of bytes compacted (since server start).
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_compaction_completed_tasks_total
+Total number of completed compaction tasks (since server start).
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_compaction_completed_total
+Total number of compactions (since server start).
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_cql_prepared_statements
+The current number of CQL and Thrift prepared statements in the statement cache.
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_cql_prepared_statements_evicted_total
+Total number of CQL and Thrift prepared statements evicted from the statement cache.
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_cql_statements_executed_total
+Total number of CQL statements executed.
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `statement_type`
+| None
+| `regular`, `prepared`
+
+|===
+
+=== cassandra_dropped_messages_cross_node_latency_seconds
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `message_type`
+| None
+| `MUTATION`, `COUNTER_MUTATION`, `READ_REPAIR`, `REQUEST_RESPONSE`, `BATCH_REMOVE`, `PAGED_RANGE`, `READ`, `HINT`, `_TRACE`, `BATCH_STORE`, `RANGE_SLICE`
+
+|===
+
+=== cassandra_dropped_messages_internal_latency_seconds
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `message_type`
+| None
+| `MUTATION`, `COUNTER_MUTATION`, `READ_REPAIR`, `REQUEST_RESPONSE`, `BATCH_REMOVE`, `PAGED_RANGE`, `READ`, `HINT`, `_TRACE`, `BATCH_STORE`, `RANGE_SLICE`
+
+|===
+
+=== cassandra_dropped_messages_total
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `message_type`
+| None
+| `MUTATION`, `COUNTER_MUTATION`, `READ_REPAIR`, `REQUEST_RESPONSE`, `BATCH_REMOVE`, `PAGED_RANGE`, `READ`, `HINT`, `_TRACE`, `BATCH_STORE`, `RANGE_SLICE`
+
+|===
+
+=== cassandra_endpoint_active
+Endpoint activeness (0 = down, 1 = up).
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `endpoint`
+| None
+| `127.0.0.1`
+| `endpoint_datacenter`
+| None
+| `datacenter1`
+| `endpoint_rack`
+| None
+| `rack1`
+
+|===
+
+=== cassandra_endpoint_downtime_total_seconds
+Endpoint downtime (since server start).
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `endpoint`
+| None
+| `127.0.0.1`
+| `endpoint_datacenter`
+| None
+| `datacenter1`
+| `endpoint_rack`
+| None
+| `rack1`
+
+|===
+
+=== cassandra_endpoint_generation
+Current endpoint generation number.
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `endpoint`
+| None
+| `127.0.0.1`
+| `endpoint_datacenter`
+| None
+| `datacenter1`
+| `endpoint_rack`
+| None
+| `rack1`
+
+|===
+
+=== cassandra_endpoint_phi
+:evel of suspicion that an endpoint might be down.
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_jvm_gc_collection_count
+Total number of collections that have occurred (since JVM start).
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `collector`
+| None
+| `ParNew`, `ConcurrentMarkSweep`
+
+|===
+
+=== cassandra_jvm_gc_estimated_collection_duration_seconds_total
+Estimated cumulative collection elapsed time (since JVM start).
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `collector`
+| None
+| `ParNew`, `ConcurrentMarkSweep`
+
+|===
+
+=== cassandra_jvm_gc_last_collection_duration_seconds
+Last collection duration.
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `collector`
+| None
+| `ParNew`, `ConcurrentMarkSweep`
+
+|===
+
+=== cassandra_jvm_memory_pool_committed_bytes
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `pool`
+| None
+| `Metaspace`, `Par Eden Space`, `Code Cache`, `Compressed Class Space`, `CMS Old Gen`, `Par Survivor Space`
+| `type`
+| None
+| `HEAP`, `NON_HEAP`
+
+|===
+
+=== cassandra_jvm_memory_pool_initial_bytes
+Initial size of the memory pool.
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `pool`
+| None
+| `Metaspace`, `Par Eden Space`, `Code Cache`, `Compressed Class Space`, `CMS Old Gen`, `Par Survivor Space`
+| `type`
+| None
+| `HEAP`, `NON_HEAP`
+
+|===
+
+=== cassandra_jvm_memory_pool_maximum_bytes
+Maximum size of the memory pool.
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `pool`
+| None
+| `Metaspace`, `Par Eden Space`, `Code Cache`, `Compressed Class Space`, `CMS Old Gen`, `Par Survivor Space`
+| `type`
+| None
+| `HEAP`, `NON_HEAP`
+
+|===
+
+=== cassandra_jvm_memory_pool_used_bytes
+Current memory pool usage.
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `pool`
+| None
+| `Metaspace`, `Par Eden Space`, `Code Cache`, `Compressed Class Space`, `CMS Old Gen`, `Par Survivor Space`
+| `type`
+| None
+| `HEAP`, `NON_HEAP`
+
+|===
+
+=== cassandra_jvm_nio_buffer_pool_estimated_buffers
+Estimated current number of buffers in the pool.
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `pool`
+| None
+| `direct`, `mapped`
+
+|===
+
+=== cassandra_jvm_nio_buffer_pool_estimated_capacity_bytes_total
+Estimated total capacity of the buffers in the pool.
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `pool`
+| None
+| `direct`, `mapped`
+
+|===
+
+=== cassandra_jvm_nio_buffer_pool_estimated_used_bytes
+Estimated memory usage by the JVM for the pool.
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `pool`
+| None
+| `direct`, `mapped`
+
+|===
+
+=== cassandra_jvm_thread_count
+Current number of live threads.
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `type`
+| None
+| `user`, `daemon`
+
+|===
+
+=== cassandra_jvm_threads_started_total
+Cumulative number of started threads (since JVM start).
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_keyspace_effective_ownership_ratio
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `endpoint`
+| None
+| `127.0.0.1`
+| `endpoint_datacenter`
+| None
+| `datacenter1`
+| `endpoint_rack`
+| None
+| `rack1`
+| `keyspace`
+| None
+| `system_traces`, `system_distributed`, `system_auth`
+
+|===
+
+=== cassandra_memtable_pool_allocation_latency_seconds
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_os_1m_load_average
+1 minute system load average (as seen by the Cassandra JVM process).
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_os_free_memory_bytes
+Amount of free physical memory available (as seen by the Cassandra JVM process).
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_os_free_swap_bytes
+Amount of free swap space available (as seen by the Cassandra JVM process).
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_os_memory_bytes_total
+Total physical memory available (as seen by the Cassandra JVM process).
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_os_recent_cpu_load_ratio
+"Recent" (as defined by the JVM) CPU usage for the system (as seen by the Cassandra JVM process).
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_os_swap_bytes_total
+Total swap space available (as seen by the Cassandra JVM process).
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_process_cpu_seconds_total
+Cumulative CPU time used by the Cassandra JVM process.
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_process_maximum_file_descriptors
+Maximum number of file descriptors that can be opened by the Cassandra JVM process.
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_process_open_file_descriptors
+Current number of open file descriptors in the Cassandra JVM process.
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_process_recent_cpu_load_ratio
+"Recent" (as defined by the JVM) CPU usage for the Cassandra JVM process.
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_process_vm_committed_bytes
+Amount of virtual memory that is guaranteed to be available to the Cassandra JVM process.
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_storage_exceptions_total
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_storage_filesystem_bytes_total
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `spec`
+| None
+| `zroot/home`
+
+|===
+
+=== cassandra_storage_filesystem_unallocated_bytes
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `spec`
+| None
+| `zroot/home`
+
+|===
+
+=== cassandra_storage_filesystem_usable_bytes
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `spec`
+| None
+| `zroot/home`
+
+|===
+
+=== cassandra_storage_hints_in_progress
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_storage_hints_total
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_storage_load_bytes
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+3+| _No labels defined._
+
+|===
+
+=== cassandra_table_bloom_filter_disk_space_used_bytes
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_bloom_filter_false_positives_total
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_bloom_filter_false_ratio
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_column_update_time_delta_seconds
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_compaction_bytes_written_total
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `tables`, `paxos`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `role_members`, `events`, `batchlog`, `role_permissions`, `parent_repair_history`, `sessions`, `available_ranges`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `compaction_strategy_class`
+| The compaction strategy class of the table.
+| `org.apache.cassandra.db.compaction.LeveledCompactionStrategy`, `org.apache.cassandra.db.compaction.SizeTieredCompactionStrategy`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_compression_metadata_offheap_bytes
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_compression_ratio
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_coordinator_latency_seconds
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `operation`
+| _No help specified._
+| `read`, `scan`
+| `table`
+| The table name.
+| `tables`, `paxos`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `sessions`, `available_ranges`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_disk_space_bytes
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_dropped_mutations_total
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_estimated_columns
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_estimated_partition_size_bytes
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_estimated_partitions
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_estimated_pending_compactions
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `tables`, `paxos`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `role_members`, `events`, `batchlog`, `role_permissions`, `parent_repair_history`, `sessions`, `available_ranges`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `compaction_strategy_class`
+| The compaction strategy class of the table.
+| `org.apache.cassandra.db.compaction.LeveledCompactionStrategy`, `org.apache.cassandra.db.compaction.SizeTieredCompactionStrategy`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_flushed_bytes_total
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_free_memtable_latency_seconds
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_key_cache_hit_ratio
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_live_disk_space_bytes
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_live_rows_scanned
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_live_sstables
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_memory_used_bytes
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `pool`
+| _No help specified._
+| `memtable`, `bloom_filter`, `index_summary`
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `region`
+| _No help specified._
+| `off_heap`, `on_heap`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `sessions`, `available_ranges`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_memtable_columns
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_memtable_live_bytes
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_memtable_switches
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_operation_latency_seconds
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `operation`
+| _No help specified._
+| `cas_commit`, `cas_prepare`, `write`, `read`, `cas_propose`, `range_read`
+| `table`
+| The table name.
+| `tables`, `paxos`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `role_members`, `events`, `schema_aggregates`, `schema_columns`, `role_permissions`, `parent_repair_history`, `available_ranges`, `sessions`, `schema_triggers`, `roles`, `peer_events`, `schema_functions`, `schema_columnfamilies`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `schema_usertypes`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `schema_keyspaces`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_partition_size_maximum_bytes
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_partition_size_mean_bytes
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_partition_size_minimum_bytes
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_pending_flushes
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_repaired_ratio
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_row_cache_hits
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_row_cache_misses
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `miss_type`
+| _No help specified._
+| `out_of_range`, `miss`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `role_members`, `events`, `batchlog`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_snapshots_size_total_bytes
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_speculative_retries_total
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_sstables_per_read
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_tombstones_scanned
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_view_lock_acquisition_seconds
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_table_view_read_seconds
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `keyspace`
+| The keyspace name.
+| `system_schema`, `system`, `system_traces`, `system_distributed`, `system_auth`
+| `table`
+| The table name.
+| `paxos`, `tables`, `indexes`, `built_views`, `range_xfers`, `batches`, `functions`, `batchlog`, `events`, `role_members`, `parent_repair_history`, `role_permissions`, `available_ranges`, `sessions`, `roles`, `peer_events`, `view_build_status`, `compaction_history`, `resource_role_permissons_index`, `dropped_columns`, `triggers`, `local`, `types`, `keyspaces`, `IndexInfo`, `views_builds_in_progress`, `sstable_activity`, `peers`, `transferred_ranges`, `views`, `prepared_statements`, `columns`, `aggregates`, `hints`, `size_estimates`, `repair_history`
+| `table_type`
+| Type of table: `table`, `index` or `view`.
+| `table`
+
+|===
+
+=== cassandra_thread_pool_active_tasks
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `pool`
+| None
+| `Sampler`, `InternalResponseStage`, `SecondaryIndexManagement`, `ReadRepairStage`, `MiscStage`, `Native-Transport-Requests`, `PendingRangeCalculator`, `CounterMutationStage`, `HintsDispatcher`, `RequestResponseStage`, `MemtableFlushWriter`, `ValidationExecutor`, `AntiEntropyStage`, `MutationStage`, `ViewMutationStage`, `PerDiskMemtableFlushWriter_0`, `MemtablePostFlush`, `GossipStage`, `CompactionExecutor`, `ReadStage`, `CacheCleanupExecutor`, `MemtableReclaimMemory`, `MigrationStage`
+| `group`
+| None
+| `request`, `transport`, `internal`
+
+|===
+
+=== cassandra_thread_pool_blocked_tasks
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `pool`
+| None
+| `Sampler`, `InternalResponseStage`, `SecondaryIndexManagement`, `ReadRepairStage`, `MiscStage`, `Native-Transport-Requests`, `PendingRangeCalculator`, `CounterMutationStage`, `HintsDispatcher`, `RequestResponseStage`, `MemtableFlushWriter`, `ValidationExecutor`, `AntiEntropyStage`, `MutationStage`, `ViewMutationStage`, `PerDiskMemtableFlushWriter_0`, `MemtablePostFlush`, `GossipStage`, `CompactionExecutor`, `ReadStage`, `CacheCleanupExecutor`, `MemtableReclaimMemory`, `MigrationStage`
+| `group`
+| None
+| `request`, `transport`, `internal`
+
+|===
+
+=== cassandra_thread_pool_blocked_tasks_total
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `pool`
+| None
+| `Sampler`, `InternalResponseStage`, `SecondaryIndexManagement`, `ReadRepairStage`, `MiscStage`, `Native-Transport-Requests`, `PendingRangeCalculator`, `CounterMutationStage`, `HintsDispatcher`, `RequestResponseStage`, `MemtableFlushWriter`, `ValidationExecutor`, `AntiEntropyStage`, `MutationStage`, `ViewMutationStage`, `PerDiskMemtableFlushWriter_0`, `MemtablePostFlush`, `GossipStage`, `CompactionExecutor`, `ReadStage`, `CacheCleanupExecutor`, `MemtableReclaimMemory`, `MigrationStage`
+| `group`
+| None
+| `request`, `transport`, `internal`
+
+|===
+
+=== cassandra_thread_pool_completed_tasks_total
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `pool`
+| None
+| `Sampler`, `InternalResponseStage`, `SecondaryIndexManagement`, `ReadRepairStage`, `MiscStage`, `Native-Transport-Requests`, `PendingRangeCalculator`, `CounterMutationStage`, `HintsDispatcher`, `RequestResponseStage`, `MemtableFlushWriter`, `ValidationExecutor`, `AntiEntropyStage`, `MutationStage`, `ViewMutationStage`, `PerDiskMemtableFlushWriter_0`, `MemtablePostFlush`, `GossipStage`, `CompactionExecutor`, `ReadStage`, `CacheCleanupExecutor`, `MemtableReclaimMemory`, `MigrationStage`
+| `group`
+| None
+| `request`, `transport`, `internal`
+
+|===
+
+=== cassandra_thread_pool_maximum_tasks
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `pool`
+| None
+| `Sampler`, `InternalResponseStage`, `SecondaryIndexManagement`, `ReadRepairStage`, `MiscStage`, `Native-Transport-Requests`, `PendingRangeCalculator`, `CounterMutationStage`, `HintsDispatcher`, `RequestResponseStage`, `MemtableFlushWriter`, `ValidationExecutor`, `AntiEntropyStage`, `MutationStage`, `ViewMutationStage`, `PerDiskMemtableFlushWriter_0`, `MemtablePostFlush`, `GossipStage`, `CompactionExecutor`, `ReadStage`, `CacheCleanupExecutor`, `MemtableReclaimMemory`, `MigrationStage`
+| `group`
+| None
+| `request`, `transport`, `internal`
+
+|===
+
+=== cassandra_token_ownership_ratio
+_No help specified._
+
+.Available Labels
+|===
+|Label |Help |Example
+
+| `endpoint`
+| None
+| `127.0.0.1`
+| `endpoint_datacenter`
+| None
+| `datacenter1`
+| `endpoint_rack`
+| None
+| `rack1`
+
+|===
+
